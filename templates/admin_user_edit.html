@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% if user %}Редактирование пользователя{% else %}Добавление пользователя{% endif %}</h1>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.fio.label }} {{ form.fio(class="form-control") }}</div>
+    <div class="mb-3">{{ form.login.label }} {{ form.login(class="form-control") }}</div>
+    <div class="mb-3">{{ form.email.label }} {{ form.email(class="form-control") }}</div>
+    <div class="mb-3">{{ form.role.label }} {{ form.role(class="form-select") }}</div>
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

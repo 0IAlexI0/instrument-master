@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Каталог инструментов</h1>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="search" class="form-control" placeholder="Поиск по названию или артикулу" value="{{ search }}">
+    </div>
+    <div class="col-md-4">
+        <select name="category" class="form-select">
+            <option value="">Все категории</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}" {% if category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Фильтровать</button>
+    </div>
+</form>
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <img src="{{ url_for('static', filename='uploads/' + product.image_path.split('/')[-1]) }}" class="card-img-top" alt="{{ product.name }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">Цена: {{ product.price }} руб.
+                    {% if product.discount > 0 %}<span class="badge bg-danger">-{{ product.discount }}%</span>{% endif %}
+                </p>
+                <p class="card-text"><small>Артикул: {{ product.article }}</small></p>
+                <p class="card-text">В наличии: {{ product.stock }}</p>
+                <form action="{{ url_for('add_to_cart_route', product_id=product.id) }}" method="get" class="row g-1">
+                    <div class="col-5">
+                        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-7">
+                        <button type="submit" class="btn btn-success btn-sm w-100">В корзину</button>
+                    </div>
+                </form>
+                <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline-primary btn-sm mt-2 w-100">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% if pagination.pages > 1 %}
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if pagination.has_prev %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('index', page=pagination.prev_num, search=search, category=category) }}">Назад</a></li>
+        {% endif %}
+        {% for page_num in pagination.iter_pages() %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == pagination.page %}active{% endif %}"><a class="page-link" href="{{ url_for('index', page=page_num, search=search, category=category) }}">{{ page_num }}</a></li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('index', page=pagination.next_num, search=search, category=category) }}">Вперед</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

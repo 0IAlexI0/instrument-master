@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Корзина</h1>
+{% if items %}
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Товар</th><th>Цена со скидкой</th><th>Количество</th><th>Сумма</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.price }} руб.</td>
+            <td>
+                <form method="post" action="{{ url_for('update_cart') }}" style="display:inline;">
+                    <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" style="width:70px;">
+                    <button type="submit" class="btn btn-sm btn-secondary">Обновить</button>
+                </form>
+                {% if item.quantity > item.product.stock %}
+                    <span class="text-danger">Превышает остаток ({{ item.product.stock }})</span>
+                {% endif %}
+            </td>
+            <td>{{ item.line_total }} руб.</td>
+            <td><a href="{{ url_for('remove_from_cart_route', product_id=item.product.id) }}" class="btn btn-sm btn-danger">Удалить</a></td>
+        </tr>
+        {% endfor %}
+        <tr class="table-active"><td colspan="3" class="text-end"><strong>Итого:</strong></td><td colspan="2"><strong>{{ total }} руб.</strong></td></tr>
+    </tbody>
+</table>
+<a href="{{ url_for('checkout') }}" class="btn btn-primary">Оформить заказ</a>
+{% else %}
+<p>Корзина пуста</p>
+{% endif %}
+{% endblock %}

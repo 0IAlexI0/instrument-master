@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+    <div class="mb-3">{{ form.price.label }} {{ form.price(class="form-control") }}</div>
+    <div class="mb-3">{{ form.discount.label }} {{ form.discount(class="form-control") }}</div>
+    <div class="mb-3">{{ form.category.label }} {{ form.category(class="form-control") }}</div>
+    <div class="mb-3">{{ form.article.label }} {{ form.article(class="form-control") }}</div>
+    <div class="mb-3">{{ form.stock.label }} {{ form.stock(class="form-control") }}</div>
+    <div class="mb-3">{{ form.description.label }} {{ form.description(class="form-control") }}</div>
+    <div class="mb-3">{{ form.image.label }} {{ form.image(class="form-control") }}</div>
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

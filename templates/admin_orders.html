@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Управление заказами</h1>
+<table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Клиент</th><th>Email</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr></thead>
+    <tbody>
+        {% for order in orders %}
+        <tr><td>{{ order.id }}</td><td>{{ order.user_fio }}</td><td>{{ order.user_email }}</td><td>{{ order.total }}</td>
+            <td>
+                <form method="post" action="{{ url_for('change_order_status', id=order.id) }}" style="display:inline;">
+                    <select name="status" class="form-select form-select-sm d-inline w-auto">
+                        <option value="Новый" {% if order.status=='Новый' %}selected{% endif %}>Новый</option>
+                        <option value="В обработке" {% if order.status=='В обработке' %}selected{% endif %}>В обработке</option>
+                        <option value="Доставлен" {% if order.status=='Доставлен' %}selected{% endif %}>Доставлен</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-secondary">Изменить</button>
+                </form>
+            </td>
+            <td><a href="#" class="btn btn-sm btn-info">Детали</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

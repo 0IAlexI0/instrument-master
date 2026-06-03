@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <img src="{{ url_for('static', filename='uploads/' + product.image_path.split('/')[-1]) }}" class="img-fluid" alt="{{ product.name }}">
+    </div>
+    <div class="col-md-7">
+        <h2>{{ product.name }}</h2>
+        <p><strong>Артикул:</strong> {{ product.article }}</p>
+        <p><strong>Категория:</strong> {{ product.category }}</p>
+        <p><strong>Цена:</strong> {{ product.price }} руб.
+            {% if product.discount > 0 %} <span class="badge bg-danger">Скидка {{ product.discount }}%</span>{% endif %}
+        </p>
+        <p><strong>Остаток:</strong> {{ product.stock }} шт.</p>
+        <p><strong>Описание:</strong> {{ product.description }}</p>
+        <form method="post">
+            {{ form.hidden_tag() }}
+            <div class="row align-items-end">
+                <div class="col-auto">
+                    {{ form.quantity.label(class="form-label") }}
+                    {{ form.quantity(class="form-control", style="width:100px;") }}
+                </div>
+                <div class="col-auto">
+                    {{ form.submit(class="btn btn-success") }}
+                </div>
+            </div>
+        </form>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary mt-2">Назад</a>
+    </div>
+</div>
+{% endblock %}
